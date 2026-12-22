@@ -1,0 +1,1475 @@
+{
+  "config": {
+    "seed": 42,
+    "test_fraction": 0.3,
+    "split_strategy": "stratified by default, 70/30",
+    "woe_smoothing": 0.5,
+    "min_category_count": 25,
+    "iv_min": 0.02,
+    "score_scale": {
+      "base_score": 600.0,
+      "base_odds_good": 50.0,
+      "pdo": 50.0,
+      "factor": 72.134752,
+      "offset": 317.807191,
+      "meaning": "600 points at 50:1 good:bad odds; +50 points doubles good:bad odds"
+    },
+    "economics": {
+      "lgd": 0.45,
+      "spread_over_funding": 0.06,
+      "ead": "credit_amount",
+      "price": "flat spread over funding for all approved loans; no risk-based pricing"
+    }
+  },
+  "dataset": {
+    "n": 1000,
+    "defaults": 300,
+    "default_rate": 0.3,
+    "model_features": [
+      "duration_months",
+      "credit_amount",
+      "installment_rate",
+      "checking_status",
+      "credit_history",
+      "purpose",
+      "savings_status",
+      "employment_since",
+      "property",
+      "other_payment_plans",
+      "housing",
+      "telephone"
+    ],
+    "dropped_low_iv": [
+      "residence_since",
+      "existing_credits",
+      "num_dependents",
+      "other_parties",
+      "job"
+    ],
+    "excluded_features": {
+      "age_years": "protected attribute (age) \u2014 fair-lending exclusion",
+      "personal_status": "encodes sex and marital status \u2014 protected attribute",
+      "foreign_worker": "nationality/origin \u2014 protected attribute"
+    },
+    "field_notes": {
+      "duration_months": "loan duration in months",
+      "credit_amount": "loan amount in DM",
+      "installment_rate": "installment as % of disposable income (1-4)",
+      "residence_since": "years at current residence (1-4)",
+      "age_years": "applicant age in years (excluded: fair lending)",
+      "existing_credits": "number of existing credits at this bank",
+      "num_dependents": "number of people liable for",
+      "default": "1 = default/bad, 0 = repaid/good"
+    },
+    "source": "UCI Statlog German Credit, 1000 rows, 20 application features"
+  },
+  "split": {
+    "train": 700,
+    "test": 300,
+    "train_defaults": 210,
+    "test_defaults": 90,
+    "train_default_rate": 0.3,
+    "test_default_rate": 0.3
+  },
+  "scorecard": {
+    "converged": true,
+    "intercept": -0.8735,
+    "base_points": 380.8134,
+    "coefficients": {
+      "duration_months": 0.918203,
+      "credit_amount": 1.113778,
+      "installment_rate": 1.600381,
+      "checking_status": 0.837266,
+      "credit_history": 0.754818,
+      "purpose": 1.092478,
+      "savings_status": 0.733747,
+      "employment_since": 1.192898,
+      "property": 0.467836,
+      "other_payment_plans": 0.851408,
+      "housing": 0.268028,
+      "telephone": 1.658826
+    },
+    "points": {
+      "duration_months": {
+        "<= 12": 28.441,
+        "(12, 15]": 53.6564,
+        "(15, 24]": -4.8417,
+        "(24, 30]": -2.9276,
+        "> 30": -52.6166
+      },
+      "credit_amount": {
+        "<= 1272.8": -0.0,
+        "(1272.8, 1911]": 16.9763,
+        "(1911, 2862.8]": 14.0358,
+        "(2862.8, 4613.4]": 23.026,
+        "> 4613.4": -46.9037
+      },
+      "installment_rate": {
+        "1": 20.572,
+        "2": 12.1792,
+        "3": 28.1219,
+        "4": -19.4983
+      },
+      "checking_status": {
+        "A11": -52.6774,
+        "A12": -21.4889,
+        "A13": 27.6251,
+        "A14": 66.9187
+      },
+      "credit_history": {
+        "A30": -49.9566,
+        "A31": -70.6961,
+        "A32": -9.0276,
+        "A33": 6.2616,
+        "A34": 44.7132
+      },
+      "purpose": {
+        "A40": -32.2394,
+        "A41": 58.4344,
+        "A42": -3.1522,
+        "A43": 31.8217,
+        "A46": -43.9972,
+        "A49": -19.3389,
+        "OTHER": -19.0631
+      },
+      "savings_status": {
+        "A61": -13.3804,
+        "A62": 0.9951,
+        "A63": 32.6411,
+        "A64": 36.7007,
+        "A65": 28.645
+      },
+      "employment_since": {
+        "A71": -17.6057,
+        "A72": -32.4492,
+        "A73": -11.8576,
+        "A74": 33.1462,
+        "A75": 22.8461
+      },
+      "property": {
+        "A121": 17.2077,
+        "A122": -1.9877,
+        "A123": -5.5615,
+        "A124": -11.3323
+      },
+      "other_payment_plans": {
+        "A141": -38.9931,
+        "A143": 9.4089,
+        "OTHER": -25.8193
+      },
+      "housing": {
+        "A151": -6.4267,
+        "A152": 2.7957,
+        "A153": -5.2434
+      },
+      "telephone": {
+        "A191": -14.0599,
+        "A192": 22.5438
+      }
+    },
+    "factor": 72.134752,
+    "offset": 317.807191,
+    "sign_check": {
+      "negative_coefficients": [],
+      "note": "WoE is oriented higher = riskier, so a negative coefficient flags collinearity or a weak feature for scorecard review; kept in the sensitivity run as an explicit check."
+    }
+  },
+  "metrics": {
+    "train": {
+      "auc": 0.8294,
+      "gini": 0.6587,
+      "ks": 0.5354,
+      "brier": 0.1489,
+      "ece": 0.0256,
+      "log_loss": 0.4567
+    },
+    "test": {
+      "auc": 0.7713,
+      "gini": 0.5425,
+      "ks": 0.4302,
+      "brier": 0.1755,
+      "ece": 0.0619,
+      "log_loss": 0.5188
+    },
+    "gbm_baseline_test": {
+      "auc": 0.7629,
+      "gini": 0.5258,
+      "ks": 0.419,
+      "brier": 0.1743,
+      "ece": 0.0591,
+      "log_loss": 0.5232
+    },
+    "sensitivity_all_17_features_test": {
+      "auc": 0.7786,
+      "gini": 0.5572,
+      "ks": 0.4206,
+      "brier": 0.1734,
+      "ece": 0.0731,
+      "log_loss": 0.5145
+    },
+    "sensitivity_with_protected_features_test": {
+      "auc": 0.7847,
+      "gini": 0.5693,
+      "ks": 0.4365,
+      "brier": 0.171,
+      "ece": 0.0685,
+      "log_loss": 0.5109
+    }
+  },
+  "iv_ranking": [
+    {
+      "feature": "checking_status",
+      "kind": "categorical",
+      "iv": 0.663,
+      "n_bins": 4,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "A11",
+          "n": 197,
+          "bad": 100,
+          "good": 97,
+          "bad_rate": 0.5076,
+          "woe": 0.8722,
+          "iv": 0.2406,
+          "label": "< 0 DM",
+          "points": -52.68
+        },
+        {
+          "bin": "A12",
+          "n": 171,
+          "bad": 65,
+          "good": 106,
+          "bad_rate": 0.3801,
+          "woe": 0.3558,
+          "iv": 0.0329,
+          "label": "0-200 DM",
+          "points": -21.49
+        },
+        {
+          "bin": "A13",
+          "n": 48,
+          "bad": 10,
+          "good": 38,
+          "bad_rate": 0.2083,
+          "woe": -0.4574,
+          "iv": 0.0131,
+          "label": ">= 200 DM",
+          "points": 27.63
+        },
+        {
+          "bin": "A14",
+          "n": 284,
+          "bad": 35,
+          "good": 249,
+          "bad_rate": 0.1232,
+          "woe": -1.108,
+          "iv": 0.3764,
+          "label": "no checking account",
+          "points": 66.92
+        }
+      ]
+    },
+    {
+      "feature": "credit_history",
+      "kind": "categorical",
+      "iv": 0.3246,
+      "n_bins": 5,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "A30",
+          "n": 25,
+          "bad": 13,
+          "good": 12,
+          "bad_rate": 0.52,
+          "woe": 0.9175,
+          "iv": 0.035,
+          "label": "no credits / all paid",
+          "points": -49.96
+        },
+        {
+          "bin": "A31",
+          "n": 39,
+          "bad": 24,
+          "good": 15,
+          "bad_rate": 0.6154,
+          "woe": 1.2984,
+          "iv": 0.1088,
+          "label": "all credits at bank paid",
+          "points": -70.7
+        },
+        {
+          "bin": "A32",
+          "n": 365,
+          "bad": 123,
+          "good": 242,
+          "bad_rate": 0.337,
+          "woe": 0.1658,
+          "iv": 0.0147,
+          "label": "existing credits paid duly",
+          "points": -9.03
+        },
+        {
+          "bin": "A33",
+          "n": 62,
+          "bad": 17,
+          "good": 45,
+          "bad_rate": 0.2742,
+          "woe": -0.115,
+          "iv": 0.0012,
+          "label": "past delay",
+          "points": 6.26
+        },
+        {
+          "bin": "A34",
+          "n": 209,
+          "bad": 33,
+          "good": 176,
+          "bad_rate": 0.1579,
+          "woe": -0.8212,
+          "iv": 0.1648,
+          "label": "critical account",
+          "points": 44.71
+        }
+      ]
+    },
+    {
+      "feature": "duration_months",
+      "kind": "continuous",
+      "iv": 0.2352,
+      "n_bins": 5,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "<= 12",
+          "n": 243,
+          "bad": 53,
+          "good": 190,
+          "bad_rate": 0.2181,
+          "woe": -0.4294,
+          "iv": 0.058,
+          "label": "<= 12",
+          "points": 28.44
+        },
+        {
+          "bin": "(12, 15]",
+          "n": 58,
+          "bad": 9,
+          "good": 49,
+          "bad_rate": 0.1552,
+          "woe": -0.8101,
+          "iv": 0.0452,
+          "label": "(12, 15]",
+          "points": 53.66
+        },
+        {
+          "bin": "(15, 24]",
+          "n": 234,
+          "bad": 74,
+          "good": 160,
+          "bad_rate": 0.3162,
+          "woe": 0.0731,
+          "iv": 0.0018,
+          "label": "(15, 24]",
+          "points": -4.84
+        },
+        {
+          "bin": "(24, 30]",
+          "n": 36,
+          "bad": 11,
+          "good": 25,
+          "bad_rate": 0.3056,
+          "woe": 0.0442,
+          "iv": 0.0001,
+          "label": "(24, 30]",
+          "points": -2.93
+        },
+        {
+          "bin": "> 30",
+          "n": 129,
+          "bad": 63,
+          "good": 66,
+          "bad_rate": 0.4884,
+          "woe": 0.7944,
+          "iv": 0.1301,
+          "label": "> 30",
+          "points": -52.62
+        }
+      ]
+    },
+    {
+      "feature": "purpose",
+      "kind": "categorical",
+      "iv": 0.162,
+      "n_bins": 7,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "A40",
+          "n": 160,
+          "bad": 63,
+          "good": 97,
+          "bad_rate": 0.3937,
+          "woe": 0.4091,
+          "iv": 0.0408,
+          "label": "new car",
+          "points": -32.24
+        },
+        {
+          "bin": "A41",
+          "n": 78,
+          "bad": 13,
+          "good": 65,
+          "bad_rate": 0.1667,
+          "woe": -0.7415,
+          "iv": 0.0515,
+          "label": "used car",
+          "points": 58.43
+        },
+        {
+          "bin": "A42",
+          "n": 123,
+          "bad": 38,
+          "good": 85,
+          "bad_rate": 0.3089,
+          "woe": 0.04,
+          "iv": 0.0003,
+          "label": "furniture/equipment",
+          "points": -3.15
+        },
+        {
+          "bin": "A43",
+          "n": 202,
+          "bad": 45,
+          "good": 157,
+          "bad_rate": 0.2228,
+          "woe": -0.4038,
+          "iv": 0.0428,
+          "label": "radio/TV",
+          "points": 31.82
+        },
+        {
+          "bin": "A46",
+          "n": 35,
+          "bad": 15,
+          "good": 20,
+          "bad_rate": 0.4286,
+          "woe": 0.5583,
+          "iv": 0.0173,
+          "label": "education",
+          "points": -44.0
+        },
+        {
+          "bin": "A49",
+          "n": 65,
+          "bad": 23,
+          "good": 42,
+          "bad_rate": 0.3538,
+          "woe": 0.2454,
+          "iv": 0.0059,
+          "label": "business",
+          "points": -19.34
+        },
+        {
+          "bin": "OTHER",
+          "n": 37,
+          "bad": 13,
+          "good": 24,
+          "bad_rate": 0.3514,
+          "woe": 0.2419,
+          "iv": 0.0033,
+          "label": "OTHER",
+          "points": -19.06
+        }
+      ]
+    },
+    {
+      "feature": "savings_status",
+      "kind": "categorical",
+      "iv": 0.1285,
+      "n_bins": 5,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "A61",
+          "n": 412,
+          "bad": 147,
+          "good": 265,
+          "bad_rate": 0.3568,
+          "woe": 0.2528,
+          "iv": 0.0392,
+          "label": "< 100 DM",
+          "points": -13.38
+        },
+        {
+          "bin": "A62",
+          "n": 78,
+          "bad": 23,
+          "good": 55,
+          "bad_rate": 0.2949,
+          "woe": -0.0188,
+          "iv": 0.0,
+          "label": "100-500 DM",
+          "points": 1.0
+        },
+        {
+          "bin": "A63",
+          "n": 44,
+          "bad": 8,
+          "good": 36,
+          "bad_rate": 0.1818,
+          "woe": -0.6167,
+          "iv": 0.021,
+          "label": "500-1000 DM",
+          "points": 32.64
+        },
+        {
+          "bin": "A64",
+          "n": 30,
+          "bad": 5,
+          "good": 25,
+          "bad_rate": 0.1667,
+          "woe": -0.6934,
+          "iv": 0.018,
+          "label": ">= 1000 DM",
+          "points": 36.7
+        },
+        {
+          "bin": "A65",
+          "n": 136,
+          "bad": 27,
+          "good": 109,
+          "bad_rate": 0.1985,
+          "woe": -0.5412,
+          "iv": 0.0503,
+          "label": "unknown/none",
+          "points": 28.64
+        }
+      ]
+    },
+    {
+      "feature": "credit_amount",
+      "kind": "continuous",
+      "iv": 0.1046,
+      "n_bins": 5,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "<= 1272.8",
+          "n": 140,
+          "bad": 42,
+          "good": 98,
+          "bad_rate": 0.3,
+          "woe": 0.0,
+          "iv": 0.0,
+          "label": "<= 1272.8",
+          "points": -0.0
+        },
+        {
+          "bin": "(1272.8, 1911]",
+          "n": 140,
+          "bad": 36,
+          "good": 104,
+          "bad_rate": 0.2571,
+          "woe": -0.2113,
+          "iv": 0.0085,
+          "label": "(1272.8, 1911]",
+          "points": 16.98
+        },
+        {
+          "bin": "(1911, 2862.8]",
+          "n": 140,
+          "bad": 37,
+          "good": 103,
+          "bad_rate": 0.2643,
+          "woe": -0.1747,
+          "iv": 0.0059,
+          "label": "(1911, 2862.8]",
+          "points": 14.04
+        },
+        {
+          "bin": "(2862.8, 4613.4]",
+          "n": 140,
+          "bad": 34,
+          "good": 106,
+          "bad_rate": 0.2429,
+          "woe": -0.2866,
+          "iv": 0.0154,
+          "label": "(2862.8, 4613.4]",
+          "points": 23.03
+        },
+        {
+          "bin": "> 4613.4",
+          "n": 140,
+          "bad": 61,
+          "good": 79,
+          "bad_rate": 0.4357,
+          "woe": 0.5838,
+          "iv": 0.0747,
+          "label": "> 4613.4",
+          "points": -46.9
+        }
+      ]
+    },
+    {
+      "feature": "property",
+      "kind": "categorical",
+      "iv": 0.0941,
+      "n_bins": 4,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "A121",
+          "n": 196,
+          "bad": 40,
+          "good": 156,
+          "bad_rate": 0.2041,
+          "woe": -0.5099,
+          "iv": 0.0648,
+          "label": "real estate",
+          "points": 17.21
+        },
+        {
+          "bin": "A122",
+          "n": 160,
+          "bad": 50,
+          "good": 110,
+          "bad_rate": 0.3125,
+          "woe": 0.0589,
+          "iv": 0.0008,
+          "label": "building society / life insurance",
+          "points": -1.99
+        },
+        {
+          "bin": "A123",
+          "n": 232,
+          "bad": 78,
+          "good": 154,
+          "bad_rate": 0.3362,
+          "woe": 0.1648,
+          "iv": 0.0093,
+          "label": "car or other",
+          "points": -5.56
+        },
+        {
+          "bin": "A124",
+          "n": 112,
+          "bad": 42,
+          "good": 70,
+          "bad_rate": 0.375,
+          "woe": 0.3358,
+          "iv": 0.0192,
+          "label": "unknown/none",
+          "points": -11.33
+        }
+      ]
+    },
+    {
+      "feature": "other_payment_plans",
+      "kind": "categorical",
+      "iv": 0.092,
+      "n_bins": 3,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "A141",
+          "n": 105,
+          "bad": 47,
+          "good": 58,
+          "bad_rate": 0.4476,
+          "woe": 0.6349,
+          "iv": 0.067,
+          "label": "bank",
+          "points": -38.99
+        },
+        {
+          "bin": "A143",
+          "n": 572,
+          "bad": 154,
+          "good": 418,
+          "bad_rate": 0.2692,
+          "woe": -0.1532,
+          "iv": 0.0185,
+          "label": "none",
+          "points": 9.41
+        },
+        {
+          "bin": "OTHER",
+          "n": 23,
+          "bad": 9,
+          "good": 14,
+          "bad_rate": 0.3913,
+          "woe": 0.4204,
+          "iv": 0.0065,
+          "label": "OTHER",
+          "points": -25.82
+        }
+      ]
+    },
+    {
+      "feature": "employment_since",
+      "kind": "categorical",
+      "iv": 0.0774,
+      "n_bins": 5,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "A71",
+          "n": 38,
+          "bad": 13,
+          "good": 25,
+          "bad_rate": 0.3421,
+          "woe": 0.2046,
+          "iv": 0.0024,
+          "label": "unemployed",
+          "points": -17.61
+        },
+        {
+          "bin": "A72",
+          "n": 122,
+          "bad": 47,
+          "good": 75,
+          "bad_rate": 0.3852,
+          "woe": 0.3771,
+          "iv": 0.0265,
+          "label": "< 1 year",
+          "points": -32.45
+        },
+        {
+          "bin": "A73",
+          "n": 233,
+          "bad": 77,
+          "good": 156,
+          "bad_rate": 0.3305,
+          "woe": 0.1378,
+          "iv": 0.0065,
+          "label": "1-4 years",
+          "points": -11.86
+        },
+        {
+          "bin": "A74",
+          "n": 129,
+          "bad": 29,
+          "good": 100,
+          "bad_rate": 0.2248,
+          "woe": -0.3852,
+          "iv": 0.0251,
+          "label": "4-7 years",
+          "points": 33.15
+        },
+        {
+          "bin": "A75",
+          "n": 178,
+          "bad": 44,
+          "good": 134,
+          "bad_rate": 0.2472,
+          "woe": -0.2655,
+          "iv": 0.0169,
+          "label": ">= 7 years",
+          "points": 22.85
+        }
+      ]
+    },
+    {
+      "feature": "housing",
+      "kind": "categorical",
+      "iv": 0.0449,
+      "n_bins": 3,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "A151",
+          "n": 131,
+          "bad": 49,
+          "good": 82,
+          "bad_rate": 0.374,
+          "woe": 0.3324,
+          "iv": 0.022,
+          "label": "rent",
+          "points": -6.43
+        },
+        {
+          "bin": "A152",
+          "n": 491,
+          "bad": 133,
+          "good": 358,
+          "bad_rate": 0.2709,
+          "woe": -0.1446,
+          "iv": 0.0142,
+          "label": "own",
+          "points": 2.8
+        },
+        {
+          "bin": "A153",
+          "n": 78,
+          "bad": 28,
+          "good": 50,
+          "bad_rate": 0.359,
+          "woe": 0.2712,
+          "iv": 0.0087,
+          "label": "for free",
+          "points": -5.24
+        }
+      ]
+    },
+    {
+      "feature": "installment_rate",
+      "kind": "categorical",
+      "iv": 0.029,
+      "n_bins": 4,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "1",
+          "n": 99,
+          "bad": 26,
+          "good": 73,
+          "bad_rate": 0.2626,
+          "woe": -0.1782,
+          "iv": 0.0043,
+          "label": "1",
+          "points": 20.57
+        },
+        {
+          "bin": "2",
+          "n": 169,
+          "bad": 47,
+          "good": 122,
+          "bad_rate": 0.2781,
+          "woe": -0.1055,
+          "iv": 0.0026,
+          "label": "2",
+          "points": 12.18
+        },
+        {
+          "bin": "3",
+          "n": 100,
+          "bad": 25,
+          "good": 75,
+          "bad_rate": 0.25,
+          "woe": -0.2436,
+          "iv": 0.0081,
+          "label": "3",
+          "points": 28.12
+        },
+        {
+          "bin": "4",
+          "n": 332,
+          "bad": 112,
+          "good": 220,
+          "bad_rate": 0.3373,
+          "woe": 0.1689,
+          "iv": 0.0139,
+          "label": "4",
+          "points": -19.5
+        }
+      ]
+    },
+    {
+      "feature": "telephone",
+      "kind": "categorical",
+      "iv": 0.0221,
+      "n_bins": 2,
+      "kept": true,
+      "bins": [
+        {
+          "bin": "A191",
+          "n": 421,
+          "bad": 137,
+          "good": 284,
+          "bad_rate": 0.3254,
+          "woe": 0.1175,
+          "iv": 0.0085,
+          "label": "none",
+          "points": -14.06
+        },
+        {
+          "bin": "A192",
+          "n": 279,
+          "bad": 73,
+          "good": 206,
+          "bad_rate": 0.2616,
+          "woe": -0.1884,
+          "iv": 0.0136,
+          "label": "yes (registered)",
+          "points": 22.54
+        }
+      ]
+    },
+    {
+      "feature": "existing_credits",
+      "kind": "categorical",
+      "iv": 0.0143,
+      "n_bins": 3,
+      "kept": false,
+      "bins": [
+        {
+          "bin": "1",
+          "n": 448,
+          "bad": 143,
+          "good": 305,
+          "bad_rate": 0.3192,
+          "woe": 0.0876,
+          "iv": 0.005,
+          "label": "1",
+          "points": 0.0
+        },
+        {
+          "bin": "2",
+          "n": 228,
+          "bad": 61,
+          "good": 167,
+          "bad_rate": 0.2675,
+          "woe": -0.1587,
+          "iv": 0.0079,
+          "label": "2",
+          "points": 0.0
+        },
+        {
+          "bin": "OTHER",
+          "n": 24,
+          "bad": 6,
+          "good": 18,
+          "bad_rate": 0.25,
+          "woe": -0.2027,
+          "iv": 0.0014,
+          "label": "OTHER",
+          "points": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "other_parties",
+      "kind": "categorical",
+      "iv": 0.0136,
+      "n_bins": 3,
+      "kept": false,
+      "bins": [
+        {
+          "bin": "A101",
+          "n": 635,
+          "bad": 193,
+          "good": 442,
+          "bad_rate": 0.3039,
+          "woe": 0.0161,
+          "iv": 0.0002,
+          "label": "none",
+          "points": 0.0
+        },
+        {
+          "bin": "A102",
+          "n": 26,
+          "bad": 9,
+          "good": 17,
+          "bad_rate": 0.3462,
+          "woe": 0.2323,
+          "iv": 0.0022,
+          "label": "co-applicant",
+          "points": 0.0
+        },
+        {
+          "bin": "A103",
+          "n": 39,
+          "bad": 8,
+          "good": 31,
+          "bad_rate": 0.2051,
+          "woe": -0.4667,
+          "iv": 0.0112,
+          "label": "guarantor",
+          "points": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "residence_since",
+      "kind": "categorical",
+      "iv": 0.0073,
+      "n_bins": 4,
+      "kept": false,
+      "bins": [
+        {
+          "bin": "1",
+          "n": 88,
+          "bad": 26,
+          "good": 62,
+          "bad_rate": 0.2955,
+          "woe": -0.0161,
+          "iv": 0.0,
+          "label": "1",
+          "points": 0.0
+        },
+        {
+          "bin": "2",
+          "n": 216,
+          "bad": 70,
+          "good": 146,
+          "bad_rate": 0.3241,
+          "woe": 0.1105,
+          "iv": 0.0038,
+          "label": "2",
+          "points": 0.0
+        },
+        {
+          "bin": "3",
+          "n": 105,
+          "bad": 32,
+          "good": 73,
+          "bad_rate": 0.3048,
+          "woe": 0.0258,
+          "iv": 0.0001,
+          "label": "3",
+          "points": 0.0
+        },
+        {
+          "bin": "4",
+          "n": 291,
+          "bad": 82,
+          "good": 209,
+          "bad_rate": 0.2818,
+          "woe": -0.09,
+          "iv": 0.0033,
+          "label": "4",
+          "points": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "job",
+      "kind": "categorical",
+      "iv": 0.0037,
+      "n_bins": 4,
+      "kept": false,
+      "bins": [
+        {
+          "bin": "A172",
+          "n": 144,
+          "bad": 40,
+          "good": 104,
+          "bad_rate": 0.2778,
+          "woe": -0.106,
+          "iv": 0.0023,
+          "label": "unskilled resident",
+          "points": 0.0
+        },
+        {
+          "bin": "A173",
+          "n": 438,
+          "bad": 133,
+          "good": 305,
+          "bad_rate": 0.3037,
+          "woe": 0.014,
+          "iv": 0.0001,
+          "label": "skilled employee/official",
+          "points": 0.0
+        },
+        {
+          "bin": "A174",
+          "n": 103,
+          "bad": 32,
+          "good": 71,
+          "bad_rate": 0.3107,
+          "woe": 0.0534,
+          "iv": 0.0004,
+          "label": "highly qualified/manager",
+          "points": 0.0
+        },
+        {
+          "bin": "OTHER",
+          "n": 15,
+          "bad": 5,
+          "good": 10,
+          "bad_rate": 0.3333,
+          "woe": 0.1953,
+          "iv": 0.0009,
+          "label": "OTHER",
+          "points": 0.0
+        }
+      ]
+    },
+    {
+      "feature": "num_dependents",
+      "kind": "categorical",
+      "iv": 0.0018,
+      "n_bins": 2,
+      "kept": false,
+      "bins": [
+        {
+          "bin": "1",
+          "n": 584,
+          "bad": 173,
+          "good": 411,
+          "bad_rate": 0.2962,
+          "woe": -0.019,
+          "iv": 0.0003,
+          "label": "1",
+          "points": 0.0
+        },
+        {
+          "bin": "2",
+          "n": 116,
+          "bad": 37,
+          "good": 79,
+          "bad_rate": 0.319,
+          "woe": 0.0932,
+          "iv": 0.0015,
+          "label": "2",
+          "points": 0.0
+        }
+      ]
+    }
+  ],
+  "score_stats": {
+    "train": {
+      "min": 107.69,
+      "mean": 406.11,
+      "max": 729.42,
+      "mean_good": 443.49,
+      "mean_bad": 318.9
+    },
+    "test": {
+      "min": 140.82,
+      "mean": 396.88,
+      "max": 636.68,
+      "mean_good": 427.09,
+      "mean_bad": 326.38
+    }
+  },
+  "calibration": {
+    "brier": 0.1755,
+    "ece": 0.0619,
+    "reliability": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "n": 71,
+        "mean_pd": 0.0514,
+        "observed_rate": 0.0423
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "n": 59,
+        "mean_pd": 0.1464,
+        "observed_rate": 0.1864
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "n": 41,
+        "mean_pd": 0.2467,
+        "observed_rate": 0.3171
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "n": 35,
+        "mean_pd": 0.354,
+        "observed_rate": 0.4
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "n": 21,
+        "mean_pd": 0.4488,
+        "observed_rate": 0.381
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "n": 22,
+        "mean_pd": 0.5578,
+        "observed_rate": 0.4545
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "n": 21,
+        "mean_pd": 0.6502,
+        "observed_rate": 0.5714
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "n": 12,
+        "mean_pd": 0.7484,
+        "observed_rate": 0.6667
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "n": 16,
+        "mean_pd": 0.8491,
+        "observed_rate": 0.5625
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "n": 2,
+        "mean_pd": 0.9194,
+        "observed_rate": 1.0
+      }
+    ]
+  },
+  "economics": {
+    "approve_all_test": {
+      "approved": 300,
+      "approval_rate": 1.0,
+      "bad_rate": 0.3,
+      "avg_pd": 0.3152,
+      "ead_total": 992773.0,
+      "expected_loss": 170699.23,
+      "income": 59566.38,
+      "expected_profit": -111132.85,
+      "realized_profit": -96783.42
+    },
+    "optimal_cutoff": {
+      "threshold": 453.3,
+      "selected_on": "max total expected profit on train",
+      "train": {
+        "approved": 250,
+        "approval_rate": 0.3571,
+        "bad_rate": 0.06,
+        "avg_pd": 0.0644,
+        "ead_total": 650278.0,
+        "expected_loss": 19403.82,
+        "income": 39016.68,
+        "expected_profit": 19612.86,
+        "realized_profit": 22475.13
+      },
+      "test": {
+        "approved": 94,
+        "approval_rate": 0.3133,
+        "bad_rate": 0.0638,
+        "avg_pd": 0.0674,
+        "ead_total": 241005.0,
+        "expected_loss": 7635.39,
+        "income": 14460.3,
+        "expected_profit": 6824.91,
+        "realized_profit": 4618.8
+      }
+    },
+    "cutoff_table": [
+      {
+        "target_approval_rate": 1.0,
+        "threshold": null,
+        "approved": 300,
+        "approval_rate": 1.0,
+        "bad_rate": 0.3,
+        "avg_pd": 0.3152,
+        "ead_total": 992773.0,
+        "expected_loss": 170699.23,
+        "income": 59566.38,
+        "expected_profit": -111132.85,
+        "realized_profit": -96783.42
+      },
+      {
+        "target_approval_rate": 0.9,
+        "threshold": 262.93,
+        "approved": 267,
+        "approval_rate": 0.89,
+        "bad_rate": 0.2547,
+        "avg_pd": 0.2549,
+        "ead_total": 821556.0,
+        "expected_loss": 107157.83,
+        "income": 49293.36,
+        "expected_profit": -57864.47,
+        "realized_profit": -61285.59
+      },
+      {
+        "target_approval_rate": 0.8,
+        "threshold": 302.45,
+        "approved": 238,
+        "approval_rate": 0.7933,
+        "bad_rate": 0.2311,
+        "avg_pd": 0.2106,
+        "ead_total": 690274.0,
+        "expected_loss": 70446.97,
+        "income": 41416.44,
+        "expected_profit": -29030.53,
+        "realized_profit": -40026.36
+      },
+      {
+        "target_approval_rate": 0.7,
+        "threshold": 337.86,
+        "approved": 215,
+        "approval_rate": 0.7167,
+        "bad_rate": 0.2,
+        "avg_pd": 0.1794,
+        "ead_total": 597627.0,
+        "expected_loss": 49403.86,
+        "income": 35857.62,
+        "expected_profit": -13546.24,
+        "realized_profit": -22486.23
+      },
+      {
+        "target_approval_rate": 0.6,
+        "threshold": 373.88,
+        "approved": 175,
+        "approval_rate": 0.5833,
+        "bad_rate": 0.16,
+        "avg_pd": 0.1351,
+        "ead_total": 480067.0,
+        "expected_loss": 30038.34,
+        "income": 28804.02,
+        "expected_profit": -1234.32,
+        "realized_profit": -6667.23
+      },
+      {
+        "target_approval_rate": 0.5,
+        "threshold": 411.57,
+        "approved": 138,
+        "approval_rate": 0.46,
+        "bad_rate": 0.1159,
+        "avg_pd": 0.1009,
+        "ead_total": 379165.0,
+        "expected_loss": 18059.4,
+        "income": 22749.9,
+        "expected_profit": 4690.5,
+        "realized_profit": 2557.5
+      }
+    ],
+    "score_bands_test": [
+      {
+        "band": 1,
+        "score_min": 140.82,
+        "score_max": 253.85,
+        "n": 30,
+        "avg_score": 207.43,
+        "avg_pd": 0.8135,
+        "actual_bad_rate": 0.6333,
+        "ead_total": 166531.0,
+        "expected_loss": 62084.92,
+        "income": 9991.86,
+        "expected_profit": -52093.06,
+        "realized_profit": -33670.29
+      },
+      {
+        "band": 2,
+        "score_min": 258.2,
+        "score_max": 296.19,
+        "n": 30,
+        "avg_score": 279.21,
+        "avg_pd": 0.6298,
+        "actual_bad_rate": 0.5,
+        "ead_total": 131347.0,
+        "expected_loss": 36986.59,
+        "income": 7880.82,
+        "expected_profit": -29105.77,
+        "realized_profit": -22795.23
+      },
+      {
+        "band": 3,
+        "score_min": 298.05,
+        "score_max": 341.09,
+        "n": 30,
+        "avg_score": 319.74,
+        "avg_pd": 0.4934,
+        "actual_bad_rate": 0.4333,
+        "ead_total": 104640.0,
+        "expected_loss": 23637.21,
+        "income": 6278.4,
+        "expected_profit": -17358.81,
+        "realized_profit": -17389.35
+      },
+      {
+        "band": 4,
+        "score_min": 341.67,
+        "score_max": 368.06,
+        "n": 30,
+        "avg_score": 355.33,
+        "avg_pd": 0.3732,
+        "actual_bad_rate": 0.4333,
+        "ead_total": 92290.0,
+        "expected_loss": 15378.33,
+        "income": 5537.4,
+        "expected_profit": -9840.93,
+        "realized_profit": -15424.5
+      },
+      {
+        "band": 5,
+        "score_min": 369.3,
+        "score_max": 398.82,
+        "n": 30,
+        "avg_score": 384.04,
+        "avg_pd": 0.2859,
+        "actual_bad_rate": 0.3667,
+        "ead_total": 86931.0,
+        "expected_loss": 11254.23,
+        "income": 5215.86,
+        "expected_profit": -6038.37,
+        "realized_profit": -8573.04
+      },
+      {
+        "band": 6,
+        "score_min": 399.2,
+        "score_max": 429.21,
+        "n": 30,
+        "avg_score": 413.97,
+        "avg_pd": 0.2093,
+        "actual_bad_rate": 0.2333,
+        "ead_total": 72131.0,
+        "expected_loss": 6837.56,
+        "income": 4327.86,
+        "expected_profit": -2509.7,
+        "realized_profit": -3158.79
+      },
+      {
+        "band": 7,
+        "score_min": 429.53,
+        "score_max": 456.7,
+        "n": 30,
+        "avg_score": 441.67,
+        "avg_pd": 0.1528,
+        "actual_bad_rate": 0.2333,
+        "ead_total": 120562.0,
+        "expected_loss": 8194.88,
+        "income": 7233.72,
+        "expected_profit": -961.16,
+        "realized_profit": -4737.18
+      },
+      {
+        "band": 8,
+        "score_min": 457.5,
+        "score_max": 492.2,
+        "n": 30,
+        "avg_score": 472.48,
+        "avg_pd": 0.1056,
+        "actual_bad_rate": 0.1333,
+        "ead_total": 71217.0,
+        "expected_loss": 3419.95,
+        "income": 4273.02,
+        "expected_profit": 853.07,
+        "realized_profit": 709.47
+      },
+      {
+        "band": 9,
+        "score_min": 494.43,
+        "score_max": 541.31,
+        "n": 30,
+        "avg_score": 518.15,
+        "avg_pd": 0.0595,
+        "actual_bad_rate": 0.0,
+        "ead_total": 74167.0,
+        "expected_loss": 1923.27,
+        "income": 4450.02,
+        "expected_profit": 2526.75,
+        "realized_profit": 4450.02
+      },
+      {
+        "band": 10,
+        "score_min": 541.59,
+        "score_max": 636.68,
+        "n": 30,
+        "avg_score": 576.74,
+        "avg_pd": 0.0288,
+        "actual_bad_rate": 0.0333,
+        "ead_total": 72957.0,
+        "expected_loss": 982.29,
+        "income": 4377.42,
+        "expected_profit": 3395.13,
+        "realized_profit": 3805.47
+      }
+    ]
+  }
+}
